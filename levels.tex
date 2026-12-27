@@ -1,0 +1,957 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The first two collision levels of the quartic Fourier integral\\
+\large An independent certificate using differential equations and integer arithmetic}
+\date{27 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\noindent
+Scott Schubr proved that the only multiple root of the quartic Fourier
+integral in $0\le\Im a\le3.27$ occurs at $w=0$
+\cite[Theorem 5.9]{Schubr}. He also reported a nonzero pair near
+$\Im a=4.0057$ as a positive control for his detection procedure
+\cite[Appendix B, (Q2)--(Q3)]{Schubr}. This note independently verifies the nearest level
+and classifies all collisions through $\Im a=4.02$, including that
+pair. The certificate uses no output from Schubr's verification code.
+
+\begin{theorem}\label{thm:levels}
+Write
+\[
+ F(a,w)=\int_{\mathbb R} e^{-x^4/4+a x^2/2+iwx}\,dx .
+\]
+The simultaneous equations $F=F_w=0$ with $0\le\Im a\le4.02$
+have precisely the solutions
+\[
+               (a_*,0),\qquad(a_\diamond,\pm w_\diamond).
+\]
+The three parameter enclosures have radius $10^{-14}$ and
+respective centers
+\begin{align*}
+ a_{*,0}&=2.985194821693937+3.206091784831850\,i,\\
+ a_{\diamond,0}&=3.827447105799947+4.005701315943402\,i,\\
+ w_{\diamond,0}&=1.238693559609000-0.494335105247697\,i.
+\end{align*}
+All the indicated roots in $w$ are exactly double.
+Conjugation gives the complete list for $-4.02\le\Im a\le0$.
+\end{theorem}
+
+Our estimates also give a global constraint on the location of a
+collision. Its cubic leading coefficient is sharp.
+
+\begin{theorem}\label{thm:global}
+For any complex solution of $F(a,w)=F_w(a,w)=0$ one has
+\begin{align}
+ \left|\Re\frac{w^2}2\right| &<
+         \frac4{27}\left((\Im a)^2-\frac32\right)^{3/2},\label{eq:sharp}\\
+ |w|&\le C(1+|a|)^{3/2}.\label{eq:growth}
+\end{align}
+In fact, writing $\beta=|\Im a|$,
+\[
+    \limsup_{\substack{F=F_w=0\\\beta\to\infty}}
+             \frac{|\Re(w^2/2)|}{\beta^3}=\frac4{27}.
+\]
+\end{theorem}
+
+Only the compact part of the proof uses subdivision.
+Two energy estimates and one elementary contour shift reduce
+the nonzero case to a bounded region. A linear differential
+system then gives a necessary condition at the center of each box
+if a double root were present anywhere in it. Strips at both
+ends of the real $a$-axis are handled analytically.
+Sections 3 and 4 give the finite tests and the commands needed
+to reproduce the certificate.
+
+
+\section{The first zero of the quartic scaling integral}
+
+Set
+\[
+ F(a,w)=\int_{\mathbb R}\exp(-x^4/4+a x^2/2+i w x)\,dx.
+\]
+For the variables of the quartic scaling integral,
+\[
+ Z(z,v)=\int_{\mathbb R}\exp(-4x^4/3+z x^2/2+i v x)\,dx
+     =(3/16)^{1/4} F(\sqrt3 z/4,(3/16)^{1/4}v).
+\]
+Both functions are jointly entire by local domination.
+
+\begin{proposition}
+There is exactly one zero of $F(a,0)$ in $0<\Im a\le 4.02$.
+It is simple, and lies within $10^{-14}$ of
+\[
+             a_{*,0} = 2.985194821693937+3.206091784831850\,i .
+\]
+In particular the least positive imaginary part of a zero
+of $Z(z,0)$ is $7.4041518200773$ to within $10^{-13}$.
+At this parameter the root $v=0$ of $Z(z,v)$ has multiplicity two.
+\end{proposition}
+
+\begin{proof}
+Integration by parts gives $4F_{aa}=F+2aF_a$ at $w=0$.
+Thus $Y(a)=e^{-a^2/8}F(a,0)/F(0,0)$ solves
+\[
+ Y''(a)=\frac{a^2}{16}Y(a),\qquad Y(0)=1,\qquad
+ Y'(0)=\frac{\Gamma(3/4)}{\Gamma(1/4)} .
+\]
+In particular its zeros are simple. Let $a=\alpha+i\beta$
+be one with $0<\beta\le4.02$.
+Write $y(x)=Y(x+i\beta)$ on $(-\infty,\alpha]$.
+The integral representation gives Gaussian decay of $y,y'$
+as $x\to-\infty$. Integrating the equation against $\bar y$
+and separating real and imaginary parts gives
+\[
+ \int_{-\infty}^{\alpha} x|y|^2\,dx=0,\qquad
+ \int_{-\infty}^{\alpha}(16|y'|^2+x^2|y|^2)\,dx
+              =\beta^2\int_{-\infty}^{\alpha}|y|^2\,dx .
+\]
+Hence $\alpha>0$ and $\beta>2$, the latter by expanding
+$\int|4y'+xy|^2>0$. On the vertical segment between the
+conjugate zeros, the real part of the energy identity and the
+Dirichlet Poincar\'e inequality give
+\[
+                   (\pi/(2\beta))^2 < \alpha^2/16 .
+\]
+
+We next show $\alpha<4.52$. Put $u=x^2$ to write
+$F(a,0)=\int_0^\infty u^{-1/2}\exp(-u^2/4+au/2)\,du$.
+Deform to the segment from $0$ to $i\beta$ followed by the
+ray $i\beta+[0,\infty)$, taking the principal branch.
+The first piece has modulus at most
+\[
+   \int_0^\beta t^{-1/2}e^{-\beta t/4}\,dt
+      \le\min(2\sqrt\beta,2\sqrt{\pi/\beta})\le2\pi^{1/4}.
+\]
+The ray integral equals
+$e^{a^2/4}\int_0^\infty(t+i\beta)^{-1/2}e^{-(t-\alpha)^2/4}\,dt$.
+After removal of the constant phase the integrand has
+nonnegative real part at least $1/\sqrt2$ times its modulus.
+If $\alpha\ge4.52$, restricting to $|t-\alpha|\le2$ gives
+a modulus at least
+\[
+ \frac{8e^{(\alpha^2-\beta^2)/4}}
+        {3\sqrt2((\alpha+2)^2+\beta^2)^{1/4}}
+     \ge \frac{8e^{(4.52^2-\beta^2)/4}}{12}
+      > 2\sqrt{\pi/\beta}.
+\]
+Here $\int_{-2}^2 e^{-t^2/4}\,dt\ge 8/3$, and the lower bound
+is increasing in $\alpha$. For the final inequality one may split at
+$\beta=3.6$, using $2<\beta\le4.02$. Cancellation would be impossible.
+
+For existence we use exact rational bounds, checked by the Python
+script in Section~4. For $m=0,2$ evaluate
+$\int_0^\infty u^m e^{-u^4}\,du=\Gamma((m+1)/4)/4$
+by integrating the Taylor polynomial through the power
+$(u^4)^{1350}$ up to $u=4$. The error is at most
+\[
+ \frac{4^{m+1}256^{1351}}{(m+1)1351!}+\tfrac14 (100/271)^{256},
+\]
+using $u^m\le u^3$ on the remaining ray and $e>2.71$. This gives
+\[
+  0<Y'(0)-0.3379891200336423644977<10^{-22}.
+\]
+Compute $Y(a)=\sum c_j a^j$ with this decimal slope,
+$c_0=1$, $c_2=c_3=0$, and
+$c_j=c_{j-4}/(16j(j-1))$ for $j\ge4$.
+On $|a|\le5$, the tails for both $Y,Y'$ from degree $80$
+of $Y$ have modulus below $10^{-26}$ by the geometric ratio
+in each nonzero class modulo four. The slope and truncation
+errors together are below $10^{-19}$ in both quantities.
+The resulting bounds are $|Y(a_{*,0})|<2\cdot10^{-15}$,
+$|Y'(a_{*,0})|>1$, and $|Y(a)|<16$ on $|a|\le5$.
+The equation gives $|Y''|\le25$ there. Rouch\'e's theorem
+with the linear term $Y'(a_{*,0})(a-a_{*,0})$ proves the stated enclosure.
+
+Let $a_*$ denote the zero just enclosed. If $a_2\ne a_*$ were
+another zero in the strip, both would lie in
+$\mathcal R=[2\pi/4.02,4.52]+i[2,4.02]$.
+Apply the equation to $Y(a_*+t(a_2-a_*))$ on $0\le t\le1$,
+multiply by its conjugate and integrate by parts.
+The Dirichlet inequality forces
+\[
+ 4\pi\le |a_2-a_*|\max_{a\in\mathcal R}|a|
+       \le \sqrt{1.54^2+1.21^2}\sqrt{4.52^2+4.02^2}<4\pi .
+\]
+Here the distance bound uses the known location of $a_*$.
+Finally $F$ is even in $w$ and $F_{ww}=-2F_a$, proving the
+multiplicity assertion. For the stated rescaling let
+$y=\Im a_{*,0}$, $\delta=10^{-14}$ and let $L,U$ be
+$7.4041518200773\mp10^{-13}$, respectively. The exact comparisons
+$3L^2<16(y-\delta)^2<16(y+\delta)^2<3U^2$ finish the check.
+\end{proof}
+
+
+\section{A compact domain for nonzero multiple roots}
+Use the same $F$ as in the preceding proposition and put
+\[
+ a=\alpha+i\beta,\qquad w=u+iv,\qquad \Omega=w^2/2,\qquad b=4.02.
+\]
+A multiple root obeys $F=F_w=0$. By conjugation and reflection
+we may take $0\le\beta\le b$, $u\ge0$.
+We prove that all such roots with $w\ne0$ must satisfy
+\begin{equation}\label{eq:quartic-compact}
+      -8<\alpha<16,\qquad 0\le u<18.2,\quad |u^2-v^2|<18 .
+\end{equation}
+
+\subsection{A two-sided estimate on the real part of the spectral parameter}
+The differential identities are
+\[
+           F_a=-F_{ww}/2,\qquad F_{www}+aF_w-w F=0.
+\]
+The second follows by integrating a total derivative in $x$.
+At fixed $w\ne0$, define
+$Y(a)=-2e^{-a^2/4}F_w(a,w)/w$.
+The identities imply
+\begin{equation}\label{eq:quartic-Y}
+  Y'=e^{-a^2/4}F(a,w),\qquad
+  4Y'''+2aY''+Y'+\Omega Y=0 .
+\end{equation}
+Indeed $4F_{aa}=F+wF_w+2aF_a$.
+At the putative multiple root $Y=Y'=0$ and on every horizontal
+line $Y$ and its derivatives decay at least as fast as a polynomial
+times $e^{-(\Re a)^2/4}$ at the left end by the defining integral.
+The function $Y$ is not identically zero, since $F(a,w)$ is nonzero for
+sufficiently negative real $a$ by scaling $x$ by $|a|^{-1/2}$.
+
+For this estimate we allow arbitrary $\beta\ge0$ and set
+$B=\max\{3,\beta\}$.
+On the interval $-\infty<x\le\alpha$, take a real weight $g$ and
+set $y=e^{g(x)}Y(x+i\beta)$, $t=g'$. We will use only weights for
+which $y$ and its derivatives decay exponentially at the left end.
+In \eqref{eq:quartic-Y} replace $\partial_x$ by $\partial_x-t$.
+Taking the real part of the inner product with $y$ and integrating
+by parts gives
+\begin{align*}
+ (\Re\Omega)\int |y|^2
+    &=\int (2x-12t)|y'|^2-4\beta\int t\Im(y'\bar y)\\
+    &\quad+\int(4t''+4t^3-2xt^2-t)|y|^2.
+\end{align*}
+The boundary terms vanish since $y(\alpha)=y'(\alpha)=0$.
+Choose
+\[
+ p(x)=\begin{cases}
+       (1+x^2)/2,& |x|\le1,\\
+       |x|,&|x|\ge1,
+ \end{cases}
+ \qquad t=t_+(x)=(x+p(x))/6.
+\]
+This is $C^1$ with a piecewise smooth second derivative. Integration
+by parts on the three intervals gives no internal boundary terms.
+Then $A=12t-2x=2p(x)>0$. Completing the square bounds
+$\Re\Omega$ from above by the average against $|y|^2$ of
+\[
+ V(x)=4t''+4t^3-2xt^2-t+4B^2t^2/A .
+\]
+With $t=-t_+(-x)$ instead, the estimate from below uses $-V(-x)$.
+At the left end the two primitives $g$ are respectively constant
+and $x^2/6$ plus a constant, so the decay property holds.
+
+For $x<-1$ we have $V=0$. For $x>1$,
+\[
+       V=-2x^3/27+(2B^2-3)x/9
+            \le \frac4{27}(B^2-3/2)^{3/2} .
+\]
+For $|x|<1$ put $h=x+p$. We have $0\le h\le2$ and $h\le2p$, so
+\[
+ V=\frac23-\frac{h^3}{108}+\frac{h(p^2-x^2-6)}{36}
+      +\frac{B^2 h^2}{18p}
+ \le\frac23+\frac{2B^2}{9}<\frac4{27}(B^2-3/2)^{3/2}.
+\]
+The last inequality holds at $B=3$ and persists by differentiation
+in $B^2$. Consequently
+\begin{equation}\label{eq:beforeclass}
+       |\Re\Omega|<\frac4{27}(B^2-3/2)^{3/2}.
+\end{equation}
+The inequality is strict since the maximum is attained only at an
+isolated point. For $0\le\beta\le b$ the right side is below $9$.
+This derivation of the bound used in the subdivision is independent
+of Theorem~\ref{thm:levels}.
+
+\subsection{A half-line estimate in the Fourier variable}
+Take $f(t)=F(a,t+iv)$ on $u\le t<\infty$. The defining integral
+shows that $f$ and its derivatives are rapidly decreasing, by
+integrating by parts in the Fourier transform. Normalize to
+$\|f\|_2=1$ and write $P=\Im\int f'\bar f$, $D=\int |f'|^2$.
+The real parts of the equation $f'''+a f'-(t+iv)f=0$ tested
+against $f$ and $f'$ give
+\[
+       -\beta P=\int t |f|^2>u,\qquad
+       \int|f''|^2=\alpha D+1/2-vP .
+\]
+Here $f(u)=f'(u)=0$ is essential for both integrations by parts.
+Thus $\beta>0$. Since $P^2\le D$ and
+$D^2=|\int f\overline{f''}|^2\le\int|f''|^2$,
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:quartic-H}
+       D>u^2/\beta^2,\qquad
+       D\le\alpha+\frac1{2D}+\frac{\sqrt{u^2+18}}{\sqrt D}.
+\end{equation}
+In particular
+\[
+ u<4.55\max(4,\sqrt{\alpha_+}),\qquad
+     u<3\quad\hbox{if }\alpha\le-8 .
+\]
+For the first bound, if $u\ge 4.55\max(4,\sqrt{\alpha_+})$, then
+$D>u^2/b^2$ while the right side is at most
+$u^2/4.55^2+b^2/(2u^2)+b\sqrt{1+18/u^2}$, a contradiction already at $u=18.2$, with the gap increasing thereafter.
+In the second case $u\ge3$ makes the right side negative.
+
+If $\alpha\le-8$, put $A=-\alpha$ and $m=-v/A$. Then
+$|m|\le\sqrt{27}/8$, and up to a nonzero scalar $F(a,w)$ is
+the expectation of $\exp(-X^4/4+i\beta X^2/2+iuX)$ for a real
+Gaussian $X$ of mean $m$ and variance $1/A$. Without the quartic
+term the modulus is
+\[
+ (1+\beta^2/A^2)^{-1/4}
+       \exp\left(-\frac{(u+\beta m)^2 A}{2(A^2+\beta^2)}\right)>0.19 .
+\]
+For this last bound use $A/(A^2+\beta^2)\le8/(64+\beta^2)$
+and observe that $(3+\beta\sqrt{27}/8)^2/(64+\beta^2)$
+increases up to $\beta=b$. Restoring the quartic term costs at most
+$\mathbb E X^4/4=(m^4+6m^2/A+3/A^2)/4<0.14$.
+This excludes the negative end.
+
+\subsection{The positive end}
+Suppose $\alpha=r^2$ with $r\ge4$. By \eqref{eq:quartic-H}
+and $|\Re\Omega|<9$ we have $|u|\le4.55r$, $|v|\le5r$.
+Consider a single half of the integral, writing
+\[
+ S(x)=-x^4/4+(r^2+i\beta)x^2/2+(h+iU)x,\qquad
+ A_j(h,U)=\int_0^\infty x^j e^{S(x)}\,dx \quad (j=0,1).
+\]
+The two halves correspond to $(h,U)=(-v,u)$ and $(v,-u)$.
+For $-3r/4\le h\le5r$, $|U|\le4.55r$ we show that $A_0\ne0$ and
+$\Re(A_1/A_0)>0$ using an ordinary saddle on the right.
+
+There is a critical point $\xi=P+iQ$ with
+$r-1/(2r)\le P\le r+6/r$ and $|Q|\le5/r$. Indeed the equations are
+\[
+ Q(3P^2-r^2-Q^2)=\beta P+U,\qquad
+ P(P^2-r^2-3Q^2)+\beta Q=h .
+\]
+For $p=P/r\ge p_0=31/32$, $\sigma=r^{-2}\le1/16$ and
+$\theta=rQ\in[-5,5]$, the left side of the first equation
+divided by $r$ is $\theta(3p^2-1-\theta^2\sigma^2)$.
+Its derivative is at least $3p_0^2-1-75/256>0$ and
+$5(3p^2-1-25/256)>bp+4.55$, as one sees at $p_0$ and
+then by differentiation. Hence there is a unique continuous
+choice of $Q$ in this range.
+At the smaller $P$ endpoint the second left side divided by $r$
+is at most $p(-1+\sigma/4)+b^2\sigma/(12p)<-3/4$ by completing
+the square in $Q$. At the larger endpoint it is at least
+$p(12+36\sigma-75\sigma)-5b\sigma>5$.
+The intermediate value theorem suffices.
+
+The equations further imply
+\[
+ P^2\ge r^2-3r/(4P)-b^2/(12P^2)\ge r^2-0.87,\qquad
+ |Q|\le\frac{bP+4.55r}{3P^2-r^2-25/r^2}\le5/r,
+\]
+where the first inequality uses $p\ge p_0$ and then implies
+$p\ge0.97$. Write
+$A+iB=(3\xi^2-a)/2$. From
+$A=P^2+(h-\beta Q)/(2P)$ and $B=3PQ-\beta/2$ we obtain
+\[
+ 0.93P^2\le A\le1.25P^2,\qquad
+ |B|\le1.2A,\qquad
+ \frac{|\xi|}{A^{3/2}}\le0.08,\qquad \frac1{4A^2}\le0.0013 .
+\]
+For instance, $|B|/A\le(15p+b/2)/(0.93p^2r^2)$ and
+$A/P^2\ge1-(0.75+5b/16)/(32p^3)$.
+
+Move the half-line to $iQ+[0,\infty)$ with the connector from
+zero. In the coordinate $x=\xi+y/\sqrt A$ on the horizontal part,
+\[
+ S(x)-S(\xi)=-(1+iB/A)y^2-\xi y^3/A^{3/2}-y^4/(4A^2).
+\]
+For $y\ge-P\sqrt A$ its real part is at most
+$-(1-3P^2/(4A))y^2\le-0.19y^2$.
+The interval contains $[-5,5]$. Replacing the integral in $y$
+by the full complex Gaussian costs less than $0.25$.
+Indeed on $[-5,5]$ integrate the interpolation error majorant
+\[
+            (0.08|y|^3+0.0013y^4)e^{-0.6y^2}
+\]
+and on the complement use $e^{-0.19y^2}+e^{-y^2}$. The total
+error is at most
+\[
+ \frac{0.08}{0.6^2}+\frac{0.0013\,\Gamma(5/2)}{0.6^{5/2}}
+   +\frac{e^{-4.75}}{0.95}+\frac{e^{-25}}5<0.25.
+\]
+The full Gaussian has modulus
+$\sqrt\pi(1+B^2/A^2)^{-1/4}>1.41$.
+The $y$-moment of the horizontal integral has modulus below
+$\int_{\mathbb R}|y|e^{-0.19y^2}\,dy<5.27$.
+
+The connector is negligible. We have
+\[
+ \Re S(\xi)\ge\Re S(r+iQ)
+   =r^4/4+hr+r^2Q^2-Q(\beta r+U)-Q^4/4
+   \ge r^4/4+hr-19 ,
+\]
+where the first inequality follows from the horizontal bound and
+the last uses $((b+4.55)^2+(5/4)^4)/4<19$.
+On the connector $\Re S(iq)\le U^2/(2r^2)<11$.
+Consequently its contribution after scaling by
+$\sqrt A e^{-S(\xi)}$ and multiplying by either $1$ or
+$\sqrt A(x-\xi)$ is less than $0.01$.
+For instance both are bounded by
+$10r^3\exp(30-r^4/4+3r^2/4)$ for $r\ge4$.
+In particular
+\[
+ |A_0|\ge \frac{1.1}{\sqrt A}\exp(r^4/4+hr-19),\qquad
+ |A_1/A_0-\xi|\le\frac{5.3}{1.1\sqrt A}<P.
+\]
+
+If $|v|\le3r/4$ this applies to both halves.
+The simultaneous equations $F=F_w=0$ would require that the two
+ratios $A_1/A_0$ be negatives of one another, contradicting
+their positive real parts. Otherwise take $h=|v|$ in the
+dominant half. If $h\le r$, then
+$|U|\le\sqrt{r^2+18}\le1.46r$ by the bound on $|\Re\Omega|$.
+In that case completing the square in $Q$ gives
+$\Re S(\xi)\ge r^4/4+hr-9$ and improves $19$ to $9$ in the
+lower bound for $|A_0|$. Put $K=9$ for $h\le r$ and $K=19$ otherwise.
+In the opposite half, splitting at $x=r/2$,
+\[
+ |A_0(-h,-U)|
+   \le e^{r^4/4}
+       \left(\frac r2 e^{-9r^4/64}+\frac{2\sqrt\pi}{r}e^{-hr/2}\right)
+   < \frac{1.1}{\sqrt A}\exp(r^4/4+hr-K).
+\]
+Here $(x^2-r^2)^2\ge r^2(x-r)^2$ on the positive axis,
+and $\sqrt A\le1.54r$. In both cases $3hr/2-K\ge5$,
+while $(r^2/2)\exp(K-hr-9r^4/64)\le8e^{-33}$ for $r\ge4$.
+Even $F=0$ is impossible. This excludes $\alpha\ge16$ and
+completes the proof of \eqref{eq:quartic-compact}.
+
+
+\section{Exclusion and detection on a compact set}
+\label{sec:box}
+Normalize $G=F/F(0,0)$, set $H=G_{ww}$, and write
+$J=(G,G_w,H)^{\mathsf T}$. No solution of $G=G_w=0$ has $H=0$,
+by uniqueness for the third order equation in $w$ and injectivity
+of the Fourier transform. This already proves the assertion on
+multiplicities. The identity $G_a=-H/2$ also shows that the
+Jacobian of $(G,G_w)$ in $(a,w)$ at a simultaneous zero has
+determinant $-H^2/2\ne0$.
+
+\subsection{Transport from a double root}
+Join a putative solution to the center of its box by the path
+$(a,w)=(a_0,w_0)+\lambda(s,t)$, $0\le\lambda\le1$. Direct
+differentiation using $G_{www}=wG-aG_w$ gives
+\begin{equation}\label{eq:jetflow}
+ \frac{d}{d\lambda}\big(e^{-a^2/4}J\big)=
+ \begin{pmatrix}
+ -as/2&t&-s/2\\
+ -ws/2&0&t\\
+ wt-s/2&-at-ws/2&0
+ \end{pmatrix}
+ e^{-a^2/4}J.
+\end{equation}
+Suppose $|a|\le A$, $|w|\le W$, $|s|\le S$, $|t|\le T$.
+Use the entrywise absolute majorant
+\[
+ M=\begin{pmatrix}
+ AS/2&T&S/2\\ WS/2&0&T\\
+ WT+S/2&AT+WS/2&0
+ \end{pmatrix}.
+\]
+If $c=(c_0,c_1,c_2)^{\mathsf T}\ge e^M e_3$
+componentwise, with $e_3=(0,0,1)^{\mathsf T}$, then
+at the box center we necessarily have
+\begin{equation}\label{eq:necessary}
+ (2-c_2)|G|\le c_0|H|,\qquad (2-c_2)|G_w|\le c_1|H|.
+\end{equation}
+Indeed the initial vector in \eqref{eq:jetflow} is a nonzero
+multiple of $e_3$. Divide by this multiple and iterate the
+integral equation. The $j$th summand is bounded by $M^je_3/j!$,
+so the final third component differs from $1$ by at most
+$c_2-1$. This proves \eqref{eq:necessary}.
+
+\subsection{One box that contains a nonzero solution}
+Here the path instead starts at
+$(a_{\diamond,0},w_{\diamond,0})$, denoted by $z_0$.
+The exact rational check below gives
+\[
+   |G(z_0)|,\ |G_w(z_0)|<2\cdot10^{-15},\qquad
+   |H_0|=|H(z_0)|>2.
+\]
+Use the closed polydisc $\|z-z_0\|_\infty\le1/20$. The vector
+$J$, with the exponential in \eqref{eq:jetflow} removed, has the same system with $asI/2$ added to its matrix.
+With $A=6$, $W=1.5$, $S=T=1/20$, an entrywise majorant
+for this new system is
+\[
+ M_0=\begin{pmatrix}
+ 0&.05&.025\\ .0375&.15&.05\\ .10&.3375&.15
+ \end{pmatrix}.
+\]
+Its maximum row sum is below $.6$. For $J/H_0$, the contributions
+beyond the constant and first order terms starting at $e_3$,
+plus the entire contribution of the initial perturbation, are at
+most
+\[
+ .15\,\frac{e^{.6}-1-.6}{.6}+10^{-15}e^{.6}<.056.
+\]
+It follows that $|G/H_0|\le .081$, $|G_w/H_0|\le .106$,
+$|H/H_0-1|\le .206$. The derivative of
+$z\mapsto z-(-2G,G_w)^{\mathsf T}/H_0$ has row sums at most
+\[
+ .206+2(.106),\qquad
+ .206+\tfrac12\big(6(.106)+1.5(.081)\big),
+\]
+both below $.6$. Its displacement at $z_0$ is less than
+$2\cdot10^{-15}$. The contraction principle gives exactly one
+solution in this polydisc, within $5\cdot10^{-15}$ of $z_0$.
+
+\subsection{The two series used in the computation}
+With $\gamma=\Gamma(3/4)/\Gamma(1/4)$, write
+\[
+ G(a,0)=\sum_{j\ge0}f_j a^j,\qquad
+ f_0=1,\quad f_1=\gamma,\quad
+ f_{j+2}=\frac{(2j+1)f_j}{4(j+1)(j+2)} .
+\]
+The differential equations in Section 2, or integration by parts
+in the moment integral, give
+\begin{align*}
+ b_0&=G(a,0),\qquad b_1=G_a(a,0),\\
+ b_{j+1}&=\frac{b_{j-1}+2ja b_j}{(2j)(2j+1)(2j+2)}
+                         \qquad (j\ge1),\\
+ G&=\sum_{j\ge0} b_j\tau^j,\qquad
+ -G_w/w=\sum_{j\ge1}2j b_j\tau^{j-1},\qquad
+ -H=\sum_{j\ge1}2j(2j-1)b_j\tau^{j-1},\qquad \tau=-w^2 .
+\end{align*}
+These formulas are entire after removal of the apparent
+singularity at $w=0$.
+Write $d_{0j}=1$, $d_{1j}=2j$, $d_{2j}=2j(2j-1)$,
+and $\omega=|\tau|$. For each of the three sums let $B_j$
+be the modulus of its $j$th summand, including the factor
+$d_{mj}$. For $j\ge20$ the recurrence gives
+\begin{equation}\label{eq:quartic-tailratio}
+ B_{j+1}\le
+ \frac{(2j+2)(2j+1)}{(2j-2)(2j-3)}
+ \left(\frac{\omega^2}{8j^3}+\frac{|a|\omega}{4j^2}\right)
+ \max(B_{j-1},B_j).
+\end{equation}
+If $|a|\le17$, $\omega\le27^2$, and $j\ge6\sqrt\omega$,
+the factor is below $1/4$. Indeed the prefactor is below
+$1.23$ and the parenthesis is at most $27/1728+17/144$.
+
+For the rational check at $z_0$, take the dyadic approximation
+$\gamma_0=2^{-350}\lfloor2^{350}\gamma\rfloor$ certified by the
+gamma calculation in Section 1. Let $\bar f_j$ be the coefficients
+with $\gamma$ replaced by $1/2$.
+Use $f_0,\ldots,f_{191}$ with the approximate slope and
+$M_*=1+\sum_{j<192}(j+1)\bar f_j6^j$. The script verifies
+$M_*<2^{20}$ and
+$2\sum_{j=192}^{193}j\bar f_j6^j<2^{-150}$.
+The tail in each parity has successive ratio below $1/2$, also
+after differentiation. The slope error contributes at most
+$4M_*2^{-350}$, so the errors in $b_0,b_1$ are below $2^{-149}$.
+Let $L_j$ be the same recurrence as $b_j$, started at $M_*,M_*$
+with $a=6$. Then $|b_j|\le L_j$ and the propagated errors are
+at most $2^{-149}L_j$. Since $|w_{\diamond,0}|<2$, the script
+checks, with $T_j=(2j+1)^2 4^jL_j$,
+\[
+ 2^{-149}\sum_{j=0}^{64}T_j<10^{-24},\qquad
+ 2(T_{63}+T_{64})<10^{-24}.
+\]
+These bound the propagated and tail errors in all three
+components of $J$, using \eqref{eq:quartic-tailratio} also
+for the positive majorant. The rational truncated values
+have moduli below $1.9\cdot10^{-15}$ for $G,G_w$ and above
+$2.1$ for $H$, as required.
+
+\subsection{Elementary filters}
+Consider a box with coordinate half-side $h$. Denote a lower
+bound for $u$ by $U\ge0$ and upper bounds for $\alpha,\beta,v$
+by $A_0,B,V$ respectively, with $B>0$. In addition to checking
+the range in \eqref{eq:quartic-compact}, the code applies two
+filters.
+
+First, suppose $U>0$ and put $\ell=U^2/B^2$. The half-line energy
+identities give $D>\ell$, $P<-U/B$ and
+\[
+                 D^2\le A_0D+1/2-vP .
+\]
+For $V\ge0$ use $-vP\le V\sqrt D$, divide by $D$ and use
+$D>\ell$. For $V<0$ and $2\ell\ge A_0$, instead use
+$-vP\le VU/B$ and monotonicity of $D^2-A_0D$ for $D>\ell$.
+For $V<0$ and $2\ell<A_0$ use $-vP\le0$.
+In all cases a necessary condition is
+\begin{equation}\label{eq:quartic-D}
+  \ell^2\le A_0\ell+1/2+V_0 U/B,\qquad
+  V_0=\begin{cases}0& V<0,\ 2\ell<A_0,\\ V&\text{otherwise}.\end{cases}
+\end{equation}
+
+Second, set $g(t)=G_w(a,tw)$ on $0\le t\le1$. For a nonzero
+multiple root, $g(0)=g(1)=0$ and $g$ is not identically zero.
+Using $G(a,w)=0$ gives
+\[
+           g''(t)+aw^2g(t)=-w^4t\int_t^1g(x)\,dx .
+\]
+The integral operator on the right has norm at most
+$(\int_0^1 t^2(1-t)\,dt)^{1/2}=1/\sqrt{12}$.
+Testing against $g$ and using the Dirichlet inequality proves
+\begin{equation}\label{eq:quartic-small}
+    9.86<\pi^2\le |a||w|^2+|w|^4/\sqrt{12}
+               \le AW^2+0.29 W^4 .
+\end{equation}
+Thus a box containing $w=0$ also poses no difficulty.
+
+\section{An integer certificate for the subdivision}
+\label{sec:integer}
+This section gives the details needed to reproduce the check in
+\texttt{quartic\_exact.cpp}. All centers, intervals, and enclosures
+are processed by integer arithmetic. The two variables of the
+integral are complex, so a box has four real coordinates.
+
+\subsection{The covering and the matrix bound}
+Start with cubes of side $1/8$ tiling
+\[
+ [-8,16]\times[0,33/8]\times[0,73/4]\times[-19,19].
+\]
+This covers \eqref{eq:quartic-compact} for $0\le\beta\le4.02$,
+since $|v|<\sqrt{18.2^2+18}<19$.
+In the code, $D=2^d$ is the denominator of the center coordinates,
+$h=1/D$ the common half-side, and $d=4$ initially. The center
+numerators are all odd. If a test does not decide a cube, split
+it in all four coordinates, replacing each numerator $n$ by
+$2n\pm1$ and $D$ by $2D$.
+Each split covers the full closed parent cube, including all
+boundary faces. The parameter $D$ here is unrelated to the energy in
+\eqref{eq:quartic-H}. Any box unresolved at $d=8$ stops the run
+with an error.
+
+Discard a cube when its lower $\beta$ endpoint exceeds $4.02$,
+or the ranges of $u^2$ and $v^2$ differ by more than $18$ at their
+closest points. The latter test is also applied before the outer
+loop, since it is independent of $a$. Then check
+\eqref{eq:quartic-D} and \eqref{eq:quartic-small} by clearing
+denominators. For $A,W$ use the maximum modulus on each square,
+rounded up to a multiple of $1/16$ by comparing squares.
+A cube contained in the real coordinate box of radius $1/32$
+around
+\[
+             (3.8274,4.0057,1.2387,-0.4943)
+\]
+lies in the contraction polydisc since
+$\sqrt2(1/32+10^{-4})<1/20$. This finishes the test for such a cube.
+
+For the remaining cubes, set $S=T=91h/64>\sqrt2 h$.
+With $A=A_{16}/16$, $W=W_{16}/16$ the transport matrix is
+\[
+ M=\frac{91}{2048D}
+ \begin{pmatrix}
+ A_{16}&32&16\\ W_{16}&0&32\\
+ 2W_{16}+16&2A_{16}+W_{16}&0
+ \end{pmatrix}.
+\]
+Its maximum row sum is at most $8$. Bound $e^Me_3$ by adding
+the terms $v_0=e_3$, $v_j=Mv_{j-1}/j$ through $j=16$, rounding
+each component upwards to a multiple of $2^{-20}$ at every
+step. To the three sums add the maximum component of the last
+term. This dominates the remaining series since $8/17<1/2$.
+The code rounds $2-c_2$ down and $c_0,c_1$ up to multiples
+of $2^{-14}$ for use in \eqref{eq:necessary}. A nonpositive
+lower bound for $2-c_2$ triggers subdivision.
+
+\subsection{Accurate coefficients at each center}
+Rows of cubes with the same $a$ share coefficients.
+Put $P_*=4608$, and store a complex number in this step by
+two integers representing its components in units of $2^{-P_*}$.
+Let $\widehat b_j$ denote the stored complex integer for $b_j$.
+Use $f_0,\ldots,f_{1023}$ with initial slope $\gamma_0$,
+rounding down after each recurrence, and evaluate the two series
+for $b_0,b_1$ by Horner's rule. After each multiplication by $a$
+round the components down. The initial errors satisfy
+\begin{equation}\label{eq:initial-b}
+     |2^{-P_*}\widehat b_j-b_j|\le 2^{-220},\qquad j=0,1 .
+\end{equation}
+Here are the bounds behind this choice.
+The rational script verifies
+\[
+   \sum_{j<1024}(j+1)\bar f_j17^j<2^{112},\qquad
+   2\sum_{j=1024}^{1025}j\bar f_j17^j<2^{-512}.
+\]
+The tail ratio from $j$ to $j+2$ is below $.15$ at these
+indices and beyond, also for the differentiated series.
+The slope error contributes at most $4\cdot2^{-350}2^{112}$.
+The recurrence multipliers for $f_j$ are below $1/2$, hence the
+rounding error for each coefficient is below two units.
+Each step of Horner's rule therefore introduces at most
+$2\cdot1024+2$ units including coefficient error. The total
+is below $2^{12}17^{1024}2^{-P_*}<2^{-406}$ by the geometric
+sum. These estimates prove \eqref{eq:initial-b}.
+
+Continue the recurrence for $\widehat b_j$ to $j=300$.
+Writing $L=(2j)(2j+1)(2j+2)$, the code first forms
+$\widehat b_{j-1}+2ja\widehat b_j$, rounding each component
+down to an integer, and then divides by $L$ with truncation
+toward zero. The rounding in this step is bounded in modulus
+by $\sqrt2(1+1/L)<2$. Consequently
+$|\widehat b_j-2^{P_*}b_j|\le E_j$ with
+\[
+ E_0=E_1=2^{P_*-220},\qquad
+ E_{j+1}=3+\left\lfloor\frac{E_{j-1}+34jE_j}{(2j)(2j+1)(2j+2)}
+                         \right\rfloor .
+\]
+This step uses arbitrary precision integers.
+
+\subsection{Fast evaluation by shifts}
+For fixed $w$, let $q$ be the least nonnegative integer such
+that $\omega=|w|^2\le2^{q/8}$, so $q\le80$. To determine it,
+$2^{16}\omega$ is an integer, compared with the integer eighth
+roots $\lfloor 2^{(q+128)/8}\rfloor$.
+Let $p_j=\lceil qj/8\rceil$. For $l\le j$,
+\begin{equation}\label{eq:powerweight}
+       \omega^{j-l}2^{p_l-p_j}\le 2.
+\end{equation}
+This bound allows an integer Horner evaluation with small uniform
+rounding errors.
+
+Let $\ell(x)$ denote the bit length of $|x|$ with $\ell(0)=0$,
+and put
+\begin{align*}
+ D_j&=\ell(\max_m d_{mj}),\\
+ L_j&=D_j+\max\big(\ell(\Re\widehat b_j),\ell(\Im\widehat b_j)\big),\\
+ s&=\max_{0\le j\le300}(L_j+p_j)-88,\qquad
+ \Lambda=2^{P_*-s}.
+\end{align*}
+Here $L_j$ is a bit count, unrelated to the earlier local series
+majorant. The program verifies
+\[
+                \ell(E_j)+D_j+p_j\le s\qquad(0\le j\le300).
+\]
+Choose $20\le N\le300$ with $N\ge6\sqrt\omega$ and
+$L_j+p_j\le s$ for $N-1\le j\le300$.
+The code requires these inequalities and stops on failure.
+They imply that, for $j=N-1,N$,
+\[
+    |\Lambda 2^{p_j}d_{mj}b_j|\le\sqrt2+1.
+\]
+After undoing the powers as in \eqref{eq:powerweight}, the initial
+two terms in the geometric tail test have moduli below $5$ in
+the scales $\Lambda$ for $G$ and $2^{p_1}\Lambda$ for $-G_w/w$
+and $-H$. By \eqref{eq:quartic-tailratio} the total omitted tail
+in each scaled sum is below $2\cdot5/3<4$.
+
+For the finite sum, form integer coefficients $C_{mj}$ close to
+$\Lambda 2^{p_j}d_{mj}b_j$. Multiply $\widehat b_j$ by
+$2^{p_j-s+20}$ and truncate each component toward zero.
+Multiply by $d_{mj}$, then divide by $2^{20}$ and take floors.
+The complex error is below
+\[
+       1+\sqrt2\,\frac{600\cdot599}{2^{20}}+\sqrt2<4.
+\]
+The first term bounds the error in $\widehat b_j$.
+Starting at $j=N$ with zero accumulators, update each by
+\[
+   Z_m\ \longleftarrow\
+   C_{mj}+\left\lfloor\tau\,2^{p_j-p_{j+1}} Z_m\right\rfloor ,
+\]
+descending to $j=0$ for $m=0$, to $j=1$ otherwise. Floors are
+componentwise. Each update introduces a new error of modulus
+below $4+\sqrt2<6$. By \eqref{eq:powerweight} all propagated
+errors plus the tail have modulus below
+$2\cdot301\cdot6+4<4096$. We obtain the rigorous enclosures
+\begin{align*}
+  |Z_0-\Lambda G|&<4096,\\
+  |Z_1+2^{p_1}\Lambda G_w/w|&<4096,\qquad
+  |Z_2+2^{p_1}\Lambda H|<4096 .
+\end{align*}
+
+For $X\ge Y\ge0$ the inequalities
+\[
+   \max\{X,181(X+Y)/256\}
+     \le\sqrt{X^2+Y^2}\le X+107Y/256
+\]
+follow from Cauchy--Schwarz and the chord bound for
+$\sqrt{1+t^2}$ on $[0,1]$.
+Use them on the absolute components of each accumulator, round
+outwards and include the radius $4096$. Denote the lower bounds
+for the first two quantities by $l_0,l_1$ and the upper bound for
+the third by $u_2$. A cube is excluded if either
+\[
+  (2-c_2)2^{p_1}l_0>c_0u_2,\qquad
+  (2-c_2)|w|_{\rm low}l_1>c_1u_2
+\]
+holds. The same lower bound on the norm, applied to the integer
+numerators of $w$ and divided by $D$, gives $|w|_{\rm low}$.
+This is just the contrapositive of \eqref{eq:necessary}.
+
+\subsection{Integer sizes and reproducibility}
+For completeness, the fixed-width integer operations satisfy
+the following bounds.
+\begin{itemize}
+\item In the grid $D\le256$, $|a|<17$, $|w|<27$ and
+the center numerators of $u,v$ have modulus below $19D$.
+For ordinary signed 32-bit operations, the test \texttt{inside}
+has left side at most $32(10000\cdot19+40057)256+320000<2^{31}$.
+The divisor in the $b_j$ recurrence is below $602^3<2^{31}$
+and the shifted integer for $\omega$ is below
+$2\cdot19^2\cdot65536<2^{26}$.
+The products in \eqref{eq:quartic-D} after clearing denominators
+fit in signed 64 bits. Indeed for endpoint numerators
+$|U|,|V|\le19D$, $B\le5D$, $|A_0|\le16D$, the sum of the
+absolute terms is at most
+$(2\cdot19^4+32\cdot19^2\cdot5^2+5^4+2\cdot19^2\cdot5^3)D^5<2^{61}$.
+The matrix sums in units of $2^{-20}$ are bounded by
+$17(2^{20}+17)e^8<2^{36}$, by propagating the per-step unit
+rounding errors. Even before division the update products fit
+in signed 64 bits, since each numerator row sum is below $2^{18}$.
+\item By construction each component of $C_{mj}$ has modulus
+at most $2^{88}+2$. The pre-shift products forming $C_{mj}$
+are below $2^{109}$. The Horner accumulators have moduli below
+$2\cdot301(\sqrt2(2^{88}+2)+2)<2^{98}$ by
+\eqref{eq:powerweight}. Each component of the numerator of
+$\tau$ has magnitude below $2^{26}$, so the products and sums
+before the shift have magnitudes below $2^{125}$.
+In the last comparison the code checks that the scaled $c_0,c_1$
+are below $2^{15}$, the positive lower bound for $2-c_2$ has
+numerator at most $2^{14}$ and the norm lower bound for $w$ has
+numerator below $2^{13}$. These products fit in signed 128 bits.
+\end{itemize}
+
+The two files run locally using Python 3, GNU C++20 and GMP.
+Enable assertions in both languages. One set of commands is
+\begin{verbatim}
+python -B quartic_fisher_certificate.py
+g++ -std=gnu++20 -O3 quartic_exact.cpp -lgmpxx -lgmp -o quartic_exact
+./quartic_exact
+\end{verbatim}
+The Python check uses rational numbers throughout, including
+the numerical constants in the analytic estimates.
+The subdivision run gave the following counts, after the initial
+range test independent of $a$, which leaves $6642$ squares in
+$w$ and $6336$ in $a$, hence $42083712$ initial cubes.
+\[
+\begin{array}{r|r|r|r|r|r}
+\text{depth}&\text{tested}&\text{range or energy}
+ &\text{contraction}&\text{transport}&\text{split}\\ \hline
+0&42083712&28278568&0&13795979&9165\\
+1&146640&8492&0&138141&7\\
+2&112&32&1&76&3\\
+3&48&0&20&28&0
+\end{array}
+\]
+All cubes were decided. In view of the existence and uniqueness
+in the contraction polydisc, the compact estimate, the first
+proposition and the symmetries, this proves
+Theorem~\ref{thm:levels}.
+
+
+
+\section{Global bounds and sharpness}
+
+We prove Theorem~\ref{thm:global}. As before, reflection and
+conjugation let us assume $\beta\ge0$ and $u\ge0$.
+Every solution has $\beta>3$ by Theorem~\ref{thm:levels}.
+Thus \eqref{eq:beforeclass} gives \eqref{eq:sharp} for $w\ne0$,
+and the inequality for $w=0$ is immediate.
+In particular $v^2\le u^2+8\beta^3/27$. For all $\beta>3$
+the half-line identities used in \eqref{eq:quartic-H} give
+\[
+ u^2<\beta^2D,\qquad
+ D\le\alpha+\frac1{2D}+\sqrt{\beta^2+8\beta^3/(27D)}.
+\]
+If $D\ge\beta$, the second bound gives $D=O(1+|a|)$, and the same
+follows immediately if $D<\beta$. This proves \eqref{eq:growth}.
+
+To prove sharpness, fix any real $0<q<2/(3\sqrt3)$. Set
+\[
+     P(t)=-t^4/4+t^2/2+qt,\qquad
+     a=e^{i\pi/4}(R+\lambda/R),\qquad
+     w=e^{-i\pi/8}(R^{3/2}q+\mu/\sqrt R).
+\]
+We claim that for all sufficiently large real $R$ the equations
+$F=F_w=0$ have a solution with $|\lambda|+|\mu|=O_q(1)$.
+After $x=e^{i\pi/8}\sqrt R\,t$ the equations, up to nonzero
+factors, are the two components of
+\[
+  \frac R{\sqrt{2\pi}}
+   \int_{e^{-i\pi/8}\mathbb R}
+       \binom{1}{t}\exp\{iR^2P(t)+i(\lambda t^2/2+\mu t)\}\,dt=0 .
+\]
+The critical points $t_1<t_2<t_3$ of $P$ are real and simple.
+The vector on the left equals
+\begin{equation}\label{eq:triple}
+  \sum_{j=1}^3 \binom1{t_j}
+       \frac{e^{iR^2P(t_j)+i\pi\,\mathrm{sgn}(P''(t_j))/4}}
+            {\sqrt{|P''(t_j)|}}\,
+            e^{i(\lambda t_j^2/2+\mu t_j)}+o(1)
+\end{equation}
+locally uniformly in the two complex parameters.
+
+Here are details justifying this contour expansion. On
+$-M\le s\le M$, with $M$ fixed large, integrate along
+$t=s+i\delta P'(s)$ for a sufficiently small fixed $\delta>0$.
+Then
+\[
+ \Re(iP(t))=-\delta P'(s)^2\big(1+\delta^2sP'(s)\big)
+              \le-\delta P'(s)^2/2
+\]
+by the exact Taylor expansion on that compact interval.
+Join the two endpoints to the original rays on arcs of constant
+modulus, using the radius of each endpoint separately. At either end modulo $\pi$ the angle $\theta$ lies in
+$[-\pi/8,0)$, and $\Re(iP(t))$ is bounded above by
+$|t|^4\sin(4\theta)/4+O(|t|^2|\theta|)$, strictly negative for
+large $M$. The outer rays have quartic decay. This deformation
+therefore leaves, up to exponentially small errors, only small
+neighborhoods of the three simple saddles. At each use
+$s=t_j+v/R$. Gaussian domination gives the asserted limit.
+Indeed the local tangent $1+i\delta P''(t_j)$ takes the oriented
+Gaussian to the decreasing side and the integral is
+$\sqrt{2\pi/|P''(t_j)|}\,e^{i\pi\,\mathrm{sgn}(P''(t_j))/4}$.
+
+If the claim were false we could take $R\to\infty$ with no solution
+in successively larger balls in $(\lambda,\mu)$. Pass to a
+subsequence along which all three scalar prefactors in
+\eqref{eq:triple} converge, with nonzero limits $c_j$.
+The limiting system is equivalent to
+\[
+ \big(c_j e^{i(\lambda t_j^2/2+\mu t_j)}\big)_{j=1}^3
+       \ \propto\ (t_2-t_3,t_3-t_1,t_1-t_2).
+\]
+Divide the last two entries by the first and take any logarithms
+of the resulting nonzero targets, after removing the factors
+$c_j/c_1$. This gives a nonsingular linear system, since the
+rows $((t_j^2-t_1^2)/2,t_j-t_1)$ for $j=2,3$ are independent.
+In fact, writing $z_j=c_j e^{i(\lambda t_j^2/2+\mu t_j)}$, the
+Jacobian determinant of the limiting vector at the solution is $-(\sum_j z_jt_j^2)^2/2$,
+nonzero by the Vandermonde determinant. The zero is simple.
+Local uniform
+holomorphic convergence implies a nearby zero of each sufficiently
+late system. For example, subtract the vector multiplied by the
+inverse limiting derivative from the identity on a small closed
+ball about the zero. Cauchy estimates give a contraction into
+that ball. This contradicts the choice of the sequence.
+
+For these solutions $\beta\sim R/\sqrt2$ and
+$\Re(w^2/2)/\beta^3\to q^2$. Letting $q\uparrow2/(3\sqrt3)$ proves
+sharpness.
+
+
+\paragraph{Status.}
+This AI-assisted preprint has not undergone peer review or formal verification.
+
+\begin{thebibliography}{1}
+\bibitem{Schubr}
+Scott Schubr,
+\emph{Two clusters suffice for Sokal's minimal collision angle conjecture},
+LO-2026-0682, edition 15, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25639132}{doi:10.5281/zenodo.25639132}.
+The first-level assertion also appears in
+\href{https://doi.org/10.5281/zenodo.25590983}{edition 12}.
+\end{thebibliography}
+\end{document}
